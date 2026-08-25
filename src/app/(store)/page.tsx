@@ -30,7 +30,7 @@ export default async function HomePage() {
         <div className="mx-auto grid min-h-[78vh] max-w-7xl items-end px-4 py-20 sm:px-6 lg:grid-cols-2 lg:px-8 lg:gap-16">
           <div>
             <p className="text-[11px] uppercase tracking-[0.28em] text-ink-soft">
-              Everyday apparel
+              American holidays
             </p>
             <h1 className="mt-4 max-w-xl font-display text-6xl leading-[0.92] sm:text-7xl lg:text-8xl">
               {siteConfig.tagline}
@@ -55,8 +55,8 @@ export default async function HomePage() {
           </div>
           <div className="relative mt-16 hidden aspect-[4/5] overflow-hidden bg-paper-2 lg:block">
             <Image
-              src="/brand/hero-editorial.png"
-              alt="ORION heavyweight cotton tee in studio light"
+              src="/products/independent-tee.png"
+              alt="ORION Independent Tee, July 4 constellation print"
               fill
               priority
               className="object-cover"
@@ -70,9 +70,9 @@ export default async function HomePage() {
         <p className="text-[11px] uppercase tracking-[0.2em] text-ink-soft">Categories</p>
         <div className="mt-8 grid gap-4 md:grid-cols-4">
           {[
-            { href: "/t-shirts", label: "T-Shirts", note: "Compact cotton" },
-            { href: "/sweatshirts", label: "Sweatshirts", note: "Fleece layers" },
-            { href: "/shop?availability=in_stock", label: "New arrivals", note: "Just released" },
+            { href: "/t-shirts", label: "T-Shirts", note: "Holiday cotton" },
+            { href: "/sweatshirts", label: "Sweatshirts", note: "Holiday fleece" },
+            { href: "/shop?availability=in_stock", label: "New arrivals", note: "This season" },
             { href: "/shop?sort=bestselling", label: "Best sellers", note: "Most worn" },
           ].map((item) => (
             <Link
@@ -127,8 +127,8 @@ export default async function HomePage() {
 
       <section className="relative min-h-[50vh] overflow-hidden">
         <Image
-          src="/brand/banner-essentials.png"
-          alt="ORION Essentials collection still life"
+          src="/products/harvest-moon-hoodie.png"
+          alt="ORION Harvest Moon Hoodie, Halloween night print"
           fill
           className="object-cover"
           sizes="100vw"
@@ -137,7 +137,7 @@ export default async function HomePage() {
         <Container className="relative flex min-h-[50vh] items-end py-16 text-paper">
           <div>
             <p className="text-[11px] uppercase tracking-[0.24em]">Current collection</p>
-            <h2 className="mt-3 font-display text-6xl">Essentials</h2>
+            <h2 className="mt-3 font-display text-6xl">American Calendar</h2>
             <Link
               href="/collections/essentials"
               className="mt-8 inline-block border border-paper px-6 py-3 text-[11px] uppercase tracking-[0.18em]"
@@ -173,10 +173,10 @@ export default async function HomePage() {
         <h2 className="mt-2 font-display text-4xl">From the making of a season</h2>
         <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4">
           {[
-            { src: "/brand/social-fold.png", alt: "Folded ORION tees" },
-            { src: "/brand/fabric-cotton.png", alt: "Heavyweight cotton jersey" },
-            { src: "/products/tee-olive.png", alt: "Olive heavyweight tee" },
-            { src: "/products/hoodie-black.png", alt: "Black hoodie" },
+            { src: "/products/independent-tee.png", alt: "Independent Tee, July 4" },
+            { src: "/products/harvest-moon-hoodie.png", alt: "Harvest Moon Hoodie, Halloween" },
+            { src: "/products/winter-solstice-tee.png", alt: "Winter Solstice Tee, Christmas" },
+            { src: "/products/quiet-heart-tee.png", alt: "Quiet Heart Tee, Valentine's Day" },
           ].map((item) => (
             <div key={item.src} className="relative aspect-square overflow-hidden bg-paper-2">
               <Image src={item.src} alt={item.alt} fill className="object-cover" sizes="25vw" />

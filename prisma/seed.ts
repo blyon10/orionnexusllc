@@ -1,9 +1,9 @@
 import { existsSync } from "node:fs";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir } from "node:fs/promises";
 import path from "node:path";
 import bcrypt from "bcryptjs";
 import { PrismaClient } from "@prisma/client";
-import { garmentSvg, type GarmentKind } from "../src/lib/visuals/garment-svg";
+import { type GarmentKind } from "../src/lib/visuals/garment-svg";
 
 const prisma = new PrismaClient();
 
@@ -35,270 +35,454 @@ type SeedProduct = {
   collections: string[];
   materials: string;
   colors: string[];
+  photo: string;
+  hoverPhoto: string;
 };
 
 const tees: SeedProduct[] = [
   {
-    slug: "heavyweight-box-tee",
-    name: "Heavyweight Box Tee",
+    slug: "first-light-tee",
+    name: "First Light Tee",
     kind: "tee",
-    shortDescription: "A squared silhouette in dense cotton jersey.",
+    shortDescription: "New Year: a rising arc and FIRST LIGHT.",
     description:
-      "Cut with a dropped shoulder and a slightly cropped hem, the Heavyweight Box Tee is built from compact 240gsm cotton. It holds its shape after washing and is designed as a first layer you will reach for without thinking.",
+      "A quiet mark for the first morning of the year. Gold serif on compact cotton, printed small enough to live in the wardrobe after January ends.",
     priceCents: 6800,
     featured: true,
-    bestseller: true,
-    collections: ["essentials", "summer"],
-    materials: "100% organic cotton, 240gsm jersey.",
-    colors: ["Bone", "Black", "Olive", "Navy"],
-  },
-  {
-    slug: "classic-crew",
-    name: "Classic Crew",
-    kind: "tee",
-    shortDescription: "A set-in sleeve crew with a clean rib collar.",
-    description:
-      "The Classic Crew is the quiet foundation of the wardrobe. Midweight jersey, a bound neckline, and a regular fit that sits close without clinging.",
-    priceCents: 5400,
-    bestseller: true,
-    collections: ["essentials"],
-    materials: "100% cotton, 200gsm jersey.",
-    colors: ["Bone", "Black", "Charcoal"],
-  },
-  {
-    slug: "relaxed-pocket-tee",
-    name: "Relaxed Pocket Tee",
-    kind: "tee",
-    shortDescription: "An easy tee with a single chest pocket.",
-    description:
-      "A longer, easier drape with a patch pocket set slightly off-center. Intended to be worn untucked, over shorts or under a sweatshirt.",
-    priceCents: 6200,
     newArrival: true,
-    collections: ["summer"],
-    materials: "100% cotton, 180gsm slub jersey.",
-    colors: ["Ecru", "Olive", "Stone"],
+    collections: ["essentials"],
+    materials: "100% cotton, 220gsm jersey, water-based print.",
+    colors: ["Bone", "Black"],
+    photo: "/products/first-light-tee.png",
+    hoverPhoto: "/products/midnight-hour-hoodie.png",
   },
   {
-    slug: "compact-knit-tee",
-    name: "Compact Knit Tee",
+    slug: "king-day-tee",
+    name: "King Day Tee",
     kind: "tee",
-    shortDescription: "Fine-gauge knit with a closer body.",
+    shortDescription: "MLK Day: THE DREAM IS WORK.",
     description:
-      "Knit rather than cut-and-sew, this tee has a quieter surface and a slightly more tailored line through the shoulder.",
-    priceCents: 7800,
-    collections: ["archive"],
-    materials: "100% cotton compact knit.",
-    colors: ["Navy", "Black", "Bone"],
-  },
-  {
-    slug: "vintage-wash-tee",
-    name: "Vintage Wash Tee",
-    kind: "tee",
-    shortDescription: "Garment-washed for a broken-in hand feel.",
-    description:
-      "Each piece is washed to soften the cotton and mute the dye. Expect slight variation from piece to piece — that is the point.",
-    priceCents: 6400,
-    compareAtCents: 7800,
-    collections: ["archive"],
-    materials: "100% cotton, garment washed.",
-    colors: ["Charcoal", "Forest", "Stone"],
-  },
-  {
-    slug: "oversized-studio-tee",
-    name: "Oversized Studio Tee",
-    kind: "tee",
-    shortDescription: "A long-line studio cut with an open neck.",
-    description:
-      "Designed for movement in the studio and stillness everywhere else. The armhole is dropped and the body is generously cut.",
+      "Letterpress cream type on black cotton. A Martin Luther King Jr. Day piece that reads as work, not costume — the dream as daily labor.",
     priceCents: 7200,
-    featured: true,
-    newArrival: true,
-    collections: ["summer", "essentials"],
-    materials: "100% cotton, 220gsm.",
-    colors: ["Ecru", "Black", "Bone"],
-  },
-  {
-    slug: "fine-jersey-tee",
-    name: "Fine Jersey Tee",
-    kind: "tee",
-    shortDescription: "A lighter jersey for warmer days.",
-    description:
-      "Thin but not fragile. The Fine Jersey Tee is cut to layer under a sweatshirt or wear on its own in heat.",
-    priceCents: 4800,
-    collections: ["summer"],
-    materials: "100% cotton, 160gsm.",
-    colors: ["Bone", "Ecru", "Navy"],
-  },
-  {
-    slug: "graphic-mark-tee",
-    name: "Graphic Mark Tee",
-    kind: "tee",
-    shortDescription: "A small tonal mark, printed once.",
-    description:
-      "A limited run with a single tonal mark at the chest. Printed in-house on the Heavyweight Box Tee body.",
-    priceCents: 7400,
-    limited: true,
-    featured: true,
-    collections: ["limited"],
-    materials: "100% cotton with water-based print.",
+    collections: ["archive"],
+    materials: "100% cotton, 220gsm jersey, water-based print.",
     colors: ["Black", "Bone"],
+    photo: "/products/king-day-tee.png",
+    hoverPhoto: "/products/king-day-crew.png",
   },
   {
-    slug: "longline-tee",
-    name: "Longline Tee",
+    slug: "quiet-heart-tee",
+    name: "Quiet Heart Tee",
     kind: "tee",
-    shortDescription: "Extended hem for a leaner vertical line.",
+    shortDescription: "Valentine's Day: a constellation heart.",
     description:
-      "A longer body with a curved hem. Wear it as a tunic over trousers or as a simple extra length under a jacket.",
-    priceCents: 6600,
-    collections: ["essentials"],
-    materials: "100% cotton, 200gsm.",
-    colors: ["Stone", "Black", "Olive"],
+      "A fine gold-line heart drawn as stars, with ORION set underneath in spaced capitals. Adult Valentine's — no cartoon, no campaign pink.",
+    priceCents: 7400,
+    featured: true,
+    collections: ["essentials", "limited"],
+    materials: "100% cotton, 220gsm jersey, water-based print.",
+    colors: ["Bone", "Black"],
+    photo: "/products/quiet-heart-tee.png",
+    hoverPhoto: "/products/quiet-heart-hoodie.png",
   },
   {
-    slug: "ribbed-neck-tee",
-    name: "Ribbed Neck Tee",
+    slug: "two-houses-tee",
+    name: "Two Houses Tee",
     kind: "tee",
-    shortDescription: "A heavier rib collar that keeps its shape.",
+    shortDescription: "Presidents' Day: twin pediments and 1776.",
     description:
-      "The collar is the detail: a dense 2x2 rib that resists collapse. Everything else is left quiet.",
-    priceCents: 5800,
+      "Two small neo-classical roofs and the year 1776, printed ivory on navy. Architectural rather than patriotic costume.",
+    priceCents: 7000,
+    collections: ["archive"],
+    materials: "100% cotton, 220gsm jersey, water-based print.",
+    colors: ["Navy", "Bone"],
+    photo: "/products/two-houses-tee.png",
+    hoverPhoto: "/products/two-houses-crew.png",
+  },
+  {
+    slug: "green-hour-tee",
+    name: "Green Hour Tee",
+    kind: "tee",
+    shortDescription: "St. Patrick's Day: a geometric leaf and MARCH 17.",
+    description:
+      "A gold three-leaf mark reduced to geometry, with the date in tiny tracking. Forest cotton for the seventeenth of March.",
+    priceCents: 6800,
     collections: ["essentials"],
-    materials: "100% cotton body, cotton rib collar.",
-    colors: ["Forest", "Navy", "Bone"],
+    materials: "100% cotton, 220gsm jersey, water-based print.",
+    colors: ["Forest", "Bone"],
+    photo: "/products/green-hour-tee.png",
+    hoverPhoto: "/products/green-hour-hoodie.png",
+  },
+  {
+    slug: "sunday-morning-tee",
+    name: "Sunday Morning Tee",
+    kind: "tee",
+    shortDescription: "Easter: a horizon line and RISE.",
+    description:
+      "A thin dawn line and a single word. Cut for Easter morning and the Sundays after it.",
+    priceCents: 6400,
+    collections: ["essentials", "summer"],
+    materials: "100% cotton, 200gsm jersey, water-based print.",
+    colors: ["Ecru", "Bone"],
+    photo: "/products/sunday-morning-tee.png",
+    hoverPhoto: "/products/sunday-morning-crew.png",
+  },
+  {
+    slug: "first-toast-tee",
+    name: "First Toast Tee",
+    kind: "tee",
+    shortDescription: "Mother's Day: HOME IS A TABLE.",
+    description:
+      "A sentence about gathering, not a greeting-card graphic. Warm serif on bone cotton for the second Sunday in May.",
+    priceCents: 6800,
+    collections: ["essentials"],
+    materials: "100% cotton, 220gsm jersey, water-based print.",
+    colors: ["Bone", "Ecru"],
+    photo: "/products/first-toast-tee.png",
+    hoverPhoto: "/products/first-toast-crew.png",
+  },
+  {
+    slug: "folded-flag-tee",
+    name: "Folded Flag Tee",
+    kind: "tee",
+    shortDescription: "Memorial Day: a folded triangle and REMEMBER.",
+    description:
+      "An abstract flag fold in ivory on black. Designed to be worn with restraint on the last Monday in May.",
+    priceCents: 7200,
+    collections: ["summer", "archive"],
+    materials: "100% cotton, 220gsm jersey, water-based print.",
+    colors: ["Black", "Navy"],
+    photo: "/products/folded-flag-tee.png",
+    hoverPhoto: "/products/folded-flag-crew.png",
+  },
+  {
+    slug: "freedom-day-tee",
+    name: "Freedom Day Tee",
+    kind: "tee",
+    shortDescription: "Juneteenth: JUNE 19 and a single star.",
+    description:
+      "Gold date and star on black cotton. A Juneteenth piece that stays in rotation after the nineteenth.",
+    priceCents: 7400,
+    featured: true,
+    collections: ["summer", "archive"],
+    materials: "100% cotton, 220gsm jersey, water-based print.",
+    colors: ["Black", "Bone"],
+    photo: "/products/freedom-day-tee.png",
+    hoverPhoto: "/products/freedom-day-hoodie.png",
+  },
+  {
+    slug: "independent-tee",
+    name: "Independent Tee",
+    kind: "tee",
+    shortDescription: "Independence Day: JULY 4 as a constellation.",
+    description:
+      "The Fourth drawn as connected stars on navy cotton. ORION's Independence Day mark — lookbook, not costume.",
+    priceCents: 7600,
+    featured: true,
+    bestseller: true,
+    collections: ["summer", "essentials"],
+    materials: "100% cotton, 220gsm jersey, water-based print.",
+    colors: ["Navy", "Bone", "Black"],
+    photo: "/products/independent-tee.png",
+    hoverPhoto: "/products/independent-hoodie.png",
+  },
+  {
+    slug: "labor-tee",
+    name: "Labor Tee",
+    kind: "tee",
+    shortDescription: "Labor Day: BUILT NOT BORROWED.",
+    description:
+      "Industrial serif on charcoal cotton. A first-Monday-in-September piece about making rather than display.",
+    priceCents: 6800,
+    collections: ["summer"],
+    materials: "100% cotton, 220gsm jersey, water-based print.",
+    colors: ["Charcoal", "Black"],
+    photo: "/products/labor-tee.png",
+    hoverPhoto: "/products/labor-crew.png",
+  },
+  {
+    slug: "harvest-moon-tee",
+    name: "Harvest Moon Tee",
+    kind: "tee",
+    shortDescription: "Halloween: a crescent, stars, and HARVEST.",
+    description:
+      "Autumn night instead of costume. Cream moon and type on black cotton for October 31 and the week around it.",
+    priceCents: 7400,
+    newArrival: true,
+    limited: true,
+    collections: ["limited"],
+    materials: "100% cotton, 220gsm jersey, water-based print.",
+    colors: ["Black", "Charcoal"],
+    photo: "/products/harvest-moon-tee.png",
+    hoverPhoto: "/products/harvest-moon-hoodie.png",
+  },
+  {
+    slug: "service-tee",
+    name: "Service Tee",
+    kind: "tee",
+    shortDescription: "Veterans Day: a star and HONOR THE WATCH.",
+    description:
+      "A small star and a line about the watch, printed on olive cotton. November 11, without camouflage or hardware.",
+    priceCents: 7200,
+    collections: ["archive"],
+    materials: "100% cotton, 220gsm jersey, water-based print.",
+    colors: ["Olive", "Black"],
+    photo: "/products/service-tee.png",
+    hoverPhoto: "/products/service-crew.png",
+  },
+  {
+    slug: "long-table-tee",
+    name: "Long Table Tee",
+    kind: "tee",
+    shortDescription: "Thanksgiving: GIVE THANKS and a wheat line.",
+    description:
+      "Harvest type on bone cotton. Cut for the table in November and the leftovers in the days after.",
+    priceCents: 6800,
+    bestseller: true,
+    collections: ["essentials"],
+    materials: "100% cotton, 220gsm jersey, water-based print.",
+    colors: ["Bone", "Ecru"],
+    photo: "/products/long-table-tee.png",
+    hoverPhoto: "/products/long-table-crew.png",
+  },
+  {
+    slug: "winter-solstice-tee",
+    name: "Winter Solstice Tee",
+    kind: "tee",
+    shortDescription: "Christmas: a gold star and NORTH.",
+    description:
+      "One star, one word. Christmas as winter light rather than a campaign tree. Gold on black cotton.",
+    priceCents: 7600,
+    limited: true,
+    collections: ["limited", "essentials"],
+    materials: "100% cotton, 220gsm jersey, water-based print.",
+    colors: ["Black", "Bone"],
+    photo: "/products/winter-solstice-tee.png",
+    hoverPhoto: "/products/winter-solstice-hoodie.png",
   },
 ];
 
 const sweats: SeedProduct[] = [
   {
-    slug: "heavy-fleece-crew",
-    name: "Heavy Fleece Crew",
+    slug: "midnight-hour-hoodie",
+    name: "Midnight Hour Hoodie",
     kind: "sweatshirt",
-    shortDescription: "Brush-backed fleece with a set-in sleeve.",
+    shortDescription: "New Year's Eve: 23:59 in gold.",
     description:
-      "A substantial crew in loopback fleece. Rib at the cuff, collar, and hem is dense enough to last. This is the sweatshirt that becomes a default.",
-    priceCents: 12800,
-    featured: true,
-    bestseller: true,
-    collections: ["essentials"],
-    materials: "80% cotton, 20% polyester fleece, 460gsm.",
-    colors: ["Bone", "Charcoal", "Navy"],
-  },
-  {
-    slug: "classic-hoodie",
-    name: "Classic Hoodie",
-    kind: "sweatshirt",
-    shortDescription: "A balanced hood, kangaroo pocket, and clean drawcord.",
-    description:
-      "Cut to sit straight through the body with enough room in the hood to feel considered rather than costume. Metal eyelets, cotton drawcord.",
-    priceCents: 13800,
-    bestseller: true,
-    collections: ["essentials"],
-    materials: "80% cotton, 20% polyester fleece, 420gsm.",
-    colors: ["Black", "Bone", "Forest"],
-  },
-  {
-    slug: "cropped-crew",
-    name: "Cropped Crew",
-    kind: "sweatshirt",
-    shortDescription: "A shorter body with a wide rib hem.",
-    description:
-      "The Cropped Crew hits closer to the waist. Designed to pair with a higher-rise trouser without extra bulk.",
-    priceCents: 11800,
-    newArrival: true,
-    collections: ["summer"],
-    materials: "100% cotton fleece, 400gsm.",
-    colors: ["Ecru", "Olive", "Stone"],
-  },
-  {
-    slug: "zip-hoodie",
-    name: "Zip Hoodie",
-    kind: "sweatshirt",
-    shortDescription: "A full zip with a covered placket.",
-    description:
-      "A through-zip that can be worn open over a tee. The zipper is reverse-coil so the face of the garment stays quiet.",
+      "Thin gold numerals on black fleece. A December 31 hoodie that still works on ordinary midnights.",
     priceCents: 14800,
-    collections: ["essentials"],
-    materials: "80% cotton, 20% polyester, 420gsm.",
-    colors: ["Black", "Navy", "Charcoal"],
-  },
-  {
-    slug: "relaxed-mock-neck",
-    name: "Relaxed Mock Neck",
-    kind: "sweatshirt",
-    shortDescription: "A low mock neck without a hood or pocket.",
-    description:
-      "Reduced to a column of fleece. No hardware, no graphics. The mock neck is low enough to layer.",
-    priceCents: 13200,
-    featured: true,
-    collections: ["archive"],
-    materials: "100% cotton fleece, 440gsm.",
-    colors: ["Bone", "Forest", "Black"],
-  },
-  {
-    slug: "vintage-wash-sweat",
-    name: "Vintage Wash Sweat",
-    kind: "sweatshirt",
-    shortDescription: "Pigment-dyed and washed for a faded surface.",
-    description:
-      "Color sits in the cotton rather than on it. The wash process is controlled, but no two pieces are identical.",
-    priceCents: 12400,
-    compareAtCents: 14800,
-    collections: ["archive"],
-    materials: "100% cotton, pigment dyed.",
-    colors: ["Olive", "Charcoal", "Stone"],
-  },
-  {
-    slug: "oversized-hoodie",
-    name: "Oversized Hoodie",
-    kind: "sweatshirt",
-    shortDescription: "Dropped shoulder, deep hood, extra length in the sleeve.",
-    description:
-      "Built for a larger shape without becoming shapeless. The pocket is set lower. The hem is slightly curved.",
-    priceCents: 15400,
     newArrival: true,
-    collections: ["essentials", "limited"],
-    materials: "80% cotton, 20% polyester, 460gsm.",
-    colors: ["Black", "Ecru", "Navy"],
+    limited: true,
+    collections: ["limited"],
+    materials: "80% cotton, 20% polyester fleece, 420gsm, water-based print.",
+    colors: ["Black", "Charcoal"],
+    photo: "/products/midnight-hour-hoodie.png",
+    hoverPhoto: "/products/first-light-tee.png",
   },
   {
-    slug: "quarter-zip",
-    name: "Quarter Zip",
+    slug: "king-day-crew",
+    name: "King Day Crew",
     kind: "sweatshirt",
-    shortDescription: "A half-placket fleece with a stand collar.",
+    shortDescription: "MLK Day: THE DREAM IS WORK on fleece.",
     description:
-      "Useful as a third piece when a hoodie is too much. The zipper stops at the chest, leaving the body uninterrupted.",
+      "The same line as the tee, set on charcoal fleece for colder January weeks.",
+    priceCents: 13200,
+    collections: ["archive"],
+    materials: "80% cotton, 20% polyester fleece, 440gsm, water-based print.",
+    colors: ["Charcoal", "Black"],
+    photo: "/products/king-day-crew.png",
+    hoverPhoto: "/products/king-day-tee.png",
+  },
+  {
+    slug: "quiet-heart-hoodie",
+    name: "Quiet Heart Hoodie",
+    kind: "sweatshirt",
+    shortDescription: "Valentine's Day: constellation heart on fleece.",
+    description:
+      "Gold-line stars forming a heart on ecru fleece. February 14 without a novelty graphic.",
     priceCents: 14200,
+    collections: ["essentials", "limited"],
+    materials: "80% cotton, 20% polyester fleece, 420gsm, water-based print.",
+    colors: ["Ecru", "Bone"],
+    photo: "/products/quiet-heart-hoodie.png",
+    hoverPhoto: "/products/quiet-heart-tee.png",
+  },
+  {
+    slug: "two-houses-crew",
+    name: "Two Houses Crew",
+    kind: "sweatshirt",
+    shortDescription: "Presidents' Day: pediments on navy fleece.",
+    description:
+      "Twin roofs and 1776 on navy crew. Mid-February layering without a campaign flag.",
+    priceCents: 13400,
+    collections: ["archive"],
+    materials: "80% cotton, 20% polyester fleece, 440gsm, water-based print.",
+    colors: ["Navy", "Charcoal"],
+    photo: "/products/two-houses-crew.png",
+    hoverPhoto: "/products/two-houses-tee.png",
+  },
+  {
+    slug: "green-hour-hoodie",
+    name: "Green Hour Hoodie",
+    kind: "sweatshirt",
+    shortDescription: "St. Patrick's Day: gold leaf on forest fleece.",
+    description:
+      "A geometric shamrock reduced to a mark. Forest hoodie for March 17 and the week around it.",
+    priceCents: 14400,
     collections: ["essentials"],
-    materials: "80% cotton, 20% polyester, 400gsm.",
-    colors: ["Navy", "Bone", "Forest"],
+    materials: "80% cotton, 20% polyester fleece, 420gsm, water-based print.",
+    colors: ["Forest", "Olive"],
+    photo: "/products/green-hour-hoodie.png",
+    hoverPhoto: "/products/green-hour-tee.png",
   },
   {
-    slug: "sherpa-lined-crew",
-    name: "Sherpa-Lined Crew",
+    slug: "sunday-morning-crew",
+    name: "Sunday Morning Crew",
     kind: "sweatshirt",
-    shortDescription: "Seasonal fleece with a sherpa interior.",
+    shortDescription: "Easter: RISE on bone fleece.",
     description:
-      "A colder-month crew. The exterior stays smooth; the interior is a low-pile sherpa. Not intended as year-round wear.",
-    priceCents: 16800,
-    limited: true,
-    collections: ["limited"],
-    materials: "Cotton fleece shell, polyester sherpa lining.",
-    colors: ["Charcoal", "Forest"],
+      "Dawn line and a single word on a bone crew. Easter morning, then ordinary Sundays.",
+    priceCents: 12800,
+    collections: ["essentials", "summer"],
+    materials: "100% cotton fleece, 400gsm, water-based print.",
+    colors: ["Bone", "Ecru"],
+    photo: "/products/sunday-morning-crew.png",
+    hoverPhoto: "/products/sunday-morning-tee.png",
   },
   {
-    slug: "graphic-sweat",
-    name: "Graphic Sweat",
+    slug: "first-toast-crew",
+    name: "First Toast Crew",
     kind: "sweatshirt",
-    shortDescription: "Limited print on the Heavy Fleece Crew.",
+    shortDescription: "Mother's Day: HOME IS A TABLE on fleece.",
     description:
-      "A small-run print on the back shoulder. Produced in a numbered batch and not restocked once sizes are gone.",
-    priceCents: 15800,
-    limited: true,
+      "The May sentence on a bone crew. Intended for the table, not a gift-aisle graphic.",
+    priceCents: 12800,
+    collections: ["essentials"],
+    materials: "100% cotton fleece, 400gsm, water-based print.",
+    colors: ["Bone", "Ecru"],
+    photo: "/products/first-toast-crew.png",
+    hoverPhoto: "/products/first-toast-tee.png",
+  },
+  {
+    slug: "folded-flag-crew",
+    name: "Folded Flag Crew",
+    kind: "sweatshirt",
+    shortDescription: "Memorial Day: folded triangle on charcoal fleece.",
+    description:
+      "Abstract flag fold and REMEMBER. A last-Monday-in-May crew cut with restraint.",
+    priceCents: 13600,
+    collections: ["summer", "archive"],
+    materials: "80% cotton, 20% polyester fleece, 440gsm, water-based print.",
+    colors: ["Charcoal", "Black"],
+    photo: "/products/folded-flag-crew.png",
+    hoverPhoto: "/products/folded-flag-tee.png",
+  },
+  {
+    slug: "freedom-day-hoodie",
+    name: "Freedom Day Hoodie",
+    kind: "sweatshirt",
+    shortDescription: "Juneteenth: JUNE 19 on black fleece.",
+    description:
+      "Gold date and star above the pocket. A Juneteenth hoodie that does not expire on the twentieth.",
+    priceCents: 14800,
+    collections: ["summer", "archive"],
+    materials: "80% cotton, 20% polyester fleece, 420gsm, water-based print.",
+    colors: ["Black", "Navy"],
+    photo: "/products/freedom-day-hoodie.png",
+    hoverPhoto: "/products/freedom-day-tee.png",
+  },
+  {
+    slug: "independent-hoodie",
+    name: "Independent Hoodie",
+    kind: "sweatshirt",
+    shortDescription: "Independence Day: JULY 4 constellation on navy fleece.",
+    description:
+      "Stars spelling the Fourth. The Independence Day hoodie of the collection.",
+    priceCents: 15400,
     featured: true,
+    bestseller: true,
+    collections: ["summer", "essentials"],
+    materials: "80% cotton, 20% polyester fleece, 420gsm, water-based print.",
+    colors: ["Navy", "Black"],
+    photo: "/products/independent-hoodie.png",
+    hoverPhoto: "/products/independent-tee.png",
+  },
+  {
+    slug: "labor-crew",
+    name: "Labor Crew",
+    kind: "sweatshirt",
+    shortDescription: "Labor Day: BUILT NOT BORROWED on charcoal fleece.",
+    description:
+      "Workshop type on a charcoal crew. First Monday in September, then the rest of the year.",
+    priceCents: 13200,
+    collections: ["summer"],
+    materials: "80% cotton, 20% polyester fleece, 440gsm, water-based print.",
+    colors: ["Charcoal", "Navy"],
+    photo: "/products/labor-crew.png",
+    hoverPhoto: "/products/labor-tee.png",
+  },
+  {
+    slug: "harvest-moon-hoodie",
+    name: "Harvest Moon Hoodie",
+    kind: "sweatshirt",
+    shortDescription: "Halloween: crescent moon on black fleece.",
+    description:
+      "HARVEST, a crescent, and night sky. October 31 as autumn rather than novelty.",
+    priceCents: 15800,
+    featured: true,
+    bestseller: true,
+    newArrival: true,
+    limited: true,
     collections: ["limited"],
-    materials: "Cotton fleece with water-based print.",
-    colors: ["Black", "Bone"],
+    materials: "80% cotton, 20% polyester fleece, 420gsm, water-based print.",
+    colors: ["Black", "Charcoal"],
+    photo: "/products/harvest-moon-hoodie.png",
+    hoverPhoto: "/products/harvest-moon-tee.png",
+  },
+  {
+    slug: "service-crew",
+    name: "Service Crew",
+    kind: "sweatshirt",
+    shortDescription: "Veterans Day: HONOR THE WATCH on olive fleece.",
+    description:
+      "A star and a line about the watch. November 11 on olive, without costume military.",
+    priceCents: 13800,
+    collections: ["archive"],
+    materials: "80% cotton, 20% polyester fleece, 420gsm, water-based print.",
+    colors: ["Olive", "Forest"],
+    photo: "/products/service-crew.png",
+    hoverPhoto: "/products/service-tee.png",
+  },
+  {
+    slug: "long-table-crew",
+    name: "Long Table Crew",
+    kind: "sweatshirt",
+    shortDescription: "Thanksgiving: GIVE THANKS on bone fleece.",
+    description:
+      "Harvest type on a bone crew. Built for the long table in November.",
+    priceCents: 12800,
+    collections: ["essentials"],
+    materials: "100% cotton fleece, 400gsm, water-based print.",
+    colors: ["Bone", "Ecru"],
+    photo: "/products/long-table-crew.png",
+    hoverPhoto: "/products/long-table-tee.png",
+  },
+  {
+    slug: "winter-solstice-hoodie",
+    name: "Winter Solstice Hoodie",
+    kind: "sweatshirt",
+    shortDescription: "Christmas: a gold star and NORTH.",
+    description:
+      "One star, one word, black fleece. Christmas as north light. Limited winter run.",
+    priceCents: 15800,
+    featured: true,
+    bestseller: true,
+    limited: true,
+    collections: ["limited", "essentials"],
+    materials: "80% cotton, 20% polyester fleece, 420gsm, water-based print.",
+    colors: ["Black", "Navy"],
+    photo: "/products/winter-solstice-hoodie.png",
+    hoverPhoto: "/products/winter-solstice-tee.png",
   },
 ];
 
@@ -324,11 +508,6 @@ const SWEAT_PHOTOS: Record<string, string> = {
   Stone: "/products/crew-stone.png",
 };
 
-const ALT_PHOTOS: Partial<Record<GarmentKind, Record<string, string>>> = {
-  tee: { Bone: "/products/tee-bone-alt.png" },
-  sweatshirt: { Black: "/products/hoodie-black-alt.png" },
-};
-
 function sku(slug: string, color: string, size: string) {
   return `ONX-${slug}-${color.slice(0, 3)}-${size}`.toUpperCase();
 }
@@ -342,6 +521,7 @@ function catalogFor(kind: GarmentKind) {
 }
 
 function imageForColor(product: SeedProduct, colorName: string) {
+  if (existsSync(publicFile(product.photo))) return product.photo;
   const photo = catalogFor(product.kind)[colorName];
   if (photo && existsSync(publicFile(photo))) return photo;
   return `/products/${product.slug}-${colorName.toLowerCase()}.svg`;
@@ -351,43 +531,16 @@ async function writeProductImages(product: SeedProduct) {
   const dir = path.join(process.cwd(), "public", "products");
   await mkdir(dir, { recursive: true });
   const files: string[] = [];
-  for (const [index, colorName] of product.colors.entries()) {
-    const color = colors.find((item) => item.name === colorName);
-    if (!color) continue;
-    const photo = catalogFor(product.kind)[colorName];
-    if (photo && existsSync(publicFile(photo))) {
-      files.push(photo);
-      if (index === 0) {
-        const alt =
-          ALT_PHOTOS[product.kind]?.[colorName] ?? "/brand/fabric-cotton.png";
-        if (existsSync(publicFile(alt))) files.push(alt);
-      }
-      continue;
-    }
-    const file = `${product.slug}-${color.name.toLowerCase()}.svg`;
-    await writeFile(
-      path.join(dir, file),
-      garmentSvg({
-        kind: product.kind,
-        fill: color.hex,
-        label: `${product.name} ${color.name}`,
-      }),
-      "utf8",
-    );
-    files.push(`/products/${file}`);
-    if (index === 0) {
-      const hover = `${product.slug}-${color.name.toLowerCase()}-alt.svg`;
-      await writeFile(
-        path.join(dir, hover),
-        garmentSvg({
-          kind: product.kind,
-          fill: color.hex,
-          label: product.name,
-        }),
-        "utf8",
-      );
-      files.push(`/products/${hover}`);
-    }
+  const primary = existsSync(publicFile(product.photo))
+    ? product.photo
+    : imageForColor(product, product.colors[0] ?? "Bone");
+  files.push(primary);
+  if (
+    product.hoverPhoto &&
+    product.hoverPhoto !== primary &&
+    existsSync(publicFile(product.hoverPhoto))
+  ) {
+    files.push(product.hoverPhoto);
   }
   return files;
 }
@@ -420,7 +573,7 @@ async function main() {
     data: {
       slug: "t-shirts",
       name: "T-Shirts",
-      description: "Everyday tees in compact cotton.",
+      description: "Holiday tees in compact cotton.",
       sortOrder: 1,
     },
   });
@@ -428,7 +581,7 @@ async function main() {
     data: {
       slug: "sweatshirts",
       name: "Sweatshirts",
-      description: "Fleece layers cut with restraint.",
+      description: "Holiday fleece with seasonal marks.",
       sortOrder: 2,
     },
   });
@@ -437,29 +590,30 @@ async function main() {
     [
       {
         slug: "essentials",
-        name: "Essentials",
-        description: "The permanent wardrobe.",
-        story: "Pieces designed to stay in rotation rather than in a season.",
+        name: "American Calendar",
+        description: "Marks for the year, cut to stay in rotation.",
+        story: "New Year, Valentine's, Easter, Mother's Day, Thanksgiving — the days that return.",
         featured: true,
         sortOrder: 1,
       },
       {
         slug: "summer",
-        name: "Summer",
-        description: "Lighter weights and open shapes.",
+        name: "Summer Holidays",
+        description: "Memorial Day through Labor Day.",
+        story: "Warm-weather American days: remembrance, Juneteenth, Independence, labor.",
         featured: true,
         sortOrder: 2,
       },
       {
         slug: "archive",
-        name: "Archive",
-        description: "Washed and considered repeats.",
+        name: "Heritage",
+        description: "MLK Day, Presidents' Day, Veterans Day.",
         sortOrder: 3,
       },
       {
         slug: "limited",
-        name: "Limited",
-        description: "Short runs that are not restocked.",
+        name: "Night & Winter",
+        description: "Halloween, Christmas, and New Year's Eve.",
         featured: true,
         sortOrder: 4,
       },
@@ -569,7 +723,7 @@ async function main() {
   }
 
   const firstProduct = await prisma.product.findFirst({
-    where: { slug: "heavyweight-box-tee" },
+    where: { slug: "independent-tee" },
   });
   if (firstProduct && customerId) {
     await prisma.review.create({
@@ -577,9 +731,9 @@ async function main() {
         productId: firstProduct.id,
         userId: customerId,
         rating: 5,
-        title: "The weight is right",
+        title: "The print sits quietly",
         comment:
-          "Holds its shape and the cotton feels substantial without being stiff. I bought a second color.",
+          "Heavy cotton and a mark that does not shout. I wore it through the Fourth and kept it in rotation.",
         verified: false,
         published: true,
       },
