@@ -1,5 +1,5 @@
 [build]
-  command = "DATABASE_URL=\"$DIRECT_URL\" npx prisma migrate deploy && npm run build"
+  command = "node scripts/netlify-build.mjs"
   publish = ".next"
 
 [build.environment]
