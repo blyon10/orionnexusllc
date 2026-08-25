@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f3efe8;
+  --paper-2: #ebe4d8;
+  --ink: #161513;
+  --ink-soft: #5f5a53;
+  --line: #d4cdc2;
+  --olive: #3b4639;
+  --sale: #8a3e2f;
+  --bone: #e7e0d4;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-olive: var(--olive);
+  --color-sale: var(--sale);
+  --color-bone: var(--bone);
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans), sans-serif;
+  letter-spacing: 0.01em;
+}
+
+::selection {
+  background: var(--olive);
+  color: var(--paper);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.font-display {
+  font-family: var(--font-display), serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
