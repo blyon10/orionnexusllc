@@ -17,6 +17,7 @@ import { parseCsv } from "@/lib/imports/sources";
 import { etsyAuthorizedSource } from "@/lib/imports";
 import { UnauthorizedSourceError } from "@/lib/imports/types";
 import { rateLimit } from "@/lib/rate-limit";
+import { stripeCheckoutExpiresAtUnix } from "@/config/commerce";
 
 describe("money", () => {
   it("formats usd from integer cents", () => {
@@ -193,5 +194,13 @@ describe("product import", () => {
     await expect(etsyAuthorizedSource.import()).rejects.toBeInstanceOf(
       UnauthorizedSourceError,
     );
+  });
+});
+
+describe("stripe checkout expiry", () => {
+  it("is more than 30 minutes in the future so Stripe accepts the session", () => {
+    const nowMs = 1_700_000_000_000;
+    const expiresAt = stripeCheckoutExpiresAtUnix(nowMs);
+    expect(expiresAt - Math.floor(nowMs / 1000)).toBeGreaterThan(30 * 60);
   });
 });

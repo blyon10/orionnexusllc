@@ -1,4 +1,4 @@
-import { CHECKOUT_RESERVATION_MINUTES, MAX_CART_QUANTITY } from "@/config/commerce";
+import { MAX_CART_QUANTITY, stripeCheckoutExpiresAtUnix } from "@/config/commerce";
 import { auth } from "@/auth";
 import { getOrCreateCart } from "@/lib/cart";
 import { availableInventory, assertCanFulfill } from "@/lib/commerce/inventory";
@@ -7,22 +7,11 @@ import { calculatePricing } from "@/lib/commerce/pricing";
 import { prisma } from "@/lib/db";
 import { getStripe, stripeEnabled, stripeIntegrationIdentifier } from "@/lib/stripe";
 import { siteConfig } from "@/config/site";
-import { z } from "zod";
 import type { Coupon } from "@prisma/client";
+import type { CheckoutInput } from "@/lib/checkout-form";
 
-export const checkoutSchema = z.object({
-  email: z.string().email(),
-  name: z.string().min(2).max(80),
-  line1: z.string().min(3).max(120),
-  line2: z.string().max(120).optional(),
-  city: z.string().min(2).max(80),
-  region: z.string().max(80).optional(),
-  postal: z.string().min(3).max(20),
-  country: z.string().length(2),
-  couponCode: z.string().max(40).optional(),
-});
-
-export type CheckoutInput = z.infer<typeof checkoutSchema>;
+export type { CheckoutInput } from "@/lib/checkout-form";
+export { checkoutSchema } from "@/lib/checkout-form";
 
 export async function createCheckout(input: CheckoutInput) {
   if (!stripeEnabled()) {
@@ -132,7 +121,7 @@ export async function createCheckout(input: CheckoutInput) {
       },
     });
 
-    const expiresAt = new Date(now.getTime() + CHECKOUT_RESERVATION_MINUTES * 60_000);
+    const expiresAt = new Date(stripeCheckoutExpiresAtUnix(now.getTime()) * 1000);
     for (const line of lines) {
       await tx.inventoryReservation.create({
         data: {
@@ -203,7 +192,7 @@ export async function createCheckout(input: CheckoutInput) {
     },
     line_items: stripeLineItems,
     discounts,
-    expires_at: Math.floor(Date.now() / 1000) + CHECKOUT_RESERVATION_MINUTES * 60,
+    expires_at: stripeCheckoutExpiresAtUnix(),
     integration_identifier: stripeIntegrationIdentifier(),
   });
 

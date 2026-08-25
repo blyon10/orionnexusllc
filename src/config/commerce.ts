@@ -3,6 +3,16 @@ export type Size = (typeof SIZES)[number];
 
 export const LOW_STOCK_THRESHOLD = 5;
 export const CHECKOUT_RESERVATION_MINUTES = 30;
+/** Stripe rejects sessions that expire in 30 minutes or less after request latency. */
+export const STRIPE_CHECKOUT_EXPIRES_BUFFER_SECONDS = 90;
+
+export function stripeCheckoutExpiresAtUnix(nowMs = Date.now()) {
+  return (
+    Math.floor(nowMs / 1000) +
+    CHECKOUT_RESERVATION_MINUTES * 60 +
+    STRIPE_CHECKOUT_EXPIRES_BUFFER_SECONDS
+  );
+}
 export const MAX_CART_QUANTITY = 10;
 export const CART_COOKIE = "orion_cart";
 export const WISHLIST_STORAGE_KEY = "orion_wishlist";
