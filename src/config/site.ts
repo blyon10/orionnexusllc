@@ -8,7 +8,7 @@ export const siteConfig = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://orionnexusllc.netlify.app",
   email:
     process.env.NEXT_PUBLIC_COMPANY_EMAIL ??
-    "orionnexusllc.ops@gmail.com",
+    "orion.nexus.seller@gmail.com",
   phone:
     process.env.NEXT_PUBLIC_COMPANY_PHONE ??
     "+1 (970) 964-9052",
