@@ -26,7 +26,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-line py-6 text-center text-[11px] uppercase tracking-[0.16em] text-ink-soft">
-        © {new Date().getFullYear()} {siteConfig.legalName}. {siteConfig.address}.
+        {`© ${new Date().getFullYear()} ${siteConfig.legalName}. ${siteConfig.address}.`}
       </div>
     </footer>
   );
