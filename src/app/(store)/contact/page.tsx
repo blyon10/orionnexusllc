@@ -37,8 +37,7 @@ export default function ContactPage() {
               <li>
                 <p className="font-medium">When will my order ship?</p>
                 <p className="text-ink-soft">
-                  Orders are typically processed within {siteConfig.processingTime}. Estimated delivery is
-                  {" "}{siteConfig.deliveryTime} for U.S. addresses.
+                  {`Orders are typically processed within ${siteConfig.processingTime}. Estimated delivery is ${siteConfig.deliveryTime} for U.S. addresses.`}
                 </p>
               </li>
               <li>

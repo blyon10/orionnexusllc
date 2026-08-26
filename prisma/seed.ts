@@ -647,7 +647,7 @@ async function main() {
             ? "Regular to relaxed fit. If you prefer a closer shape, consider sizing down."
             : "Relaxed fit through the body. Size down for a neater outline.",
         shippingInformation:
-          "Ships from the studio when in stock. Delivery estimates are placeholders until carrier accounts are configured.",
+          "Orders are typically processed within 1-3 business days and shipped with tracking for U.S. customers.",
         tags: [product.kind, ...product.collections],
         featured: Boolean(product.featured),
         bestseller: Boolean(product.bestseller),

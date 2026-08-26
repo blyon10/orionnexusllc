@@ -259,9 +259,7 @@ export function ProductDetail({
           <div>
             <dt className="text-[11px] uppercase tracking-[0.16em] text-ink-soft">Shipping & returns</dt>
             <dd className="mt-2">
-              {product.shippingInformation} Eligible items may be returned within
-              {" "}{siteConfig.returnWindow}. Refunds are typically processed within
-              {" "}{siteConfig.refundTime}.
+              {`${product.shippingInformation} Eligible items may be returned within ${siteConfig.returnWindow}. Refunds are typically processed within ${siteConfig.refundTime}.`}
             </dd>
           </div>
         </dl>

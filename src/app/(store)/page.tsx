@@ -127,9 +127,7 @@ export default async function HomePage() {
               considered fits, and a visual language that does not expire with a season.
             </p>
             <p>
-              Cotton is sourced for hand feel and durability. Fleece is specified by weight, not trend.
-              {" "}
-              {siteConfig.name} is the storefront of {siteConfig.legalName}, based in Littleton, Colorado.
+              {`Cotton is sourced for hand feel and durability. Fleece is specified by weight, not trend. ${siteConfig.name} is the storefront of ${siteConfig.legalName}, based in Littleton, Colorado.`}
             </p>
             <Link href="/about" className="inline-block uppercase tracking-[0.16em] text-[11px]">
               Read the story
