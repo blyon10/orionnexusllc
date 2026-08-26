@@ -37,13 +37,15 @@ export default function ContactPage() {
               <li>
                 <p className="font-medium">When will my order ship?</p>
                 <p className="text-ink-soft">
-                  Shipping timelines are placeholders until carrier accounts and warehouses are configured.
+                  Orders are typically processed within {siteConfig.processingTime}. Estimated delivery is
+                  {" "}{siteConfig.deliveryTime} for U.S. addresses.
                 </p>
               </li>
               <li>
                 <p className="font-medium">How do I start a return?</p>
                 <p className="text-ink-soft">
-                  Use this form with your order number. The published return policy is a legal placeholder.
+                  Contact us with your order number within {siteConfig.returnWindow}. We will confirm
+                  eligibility and provide return instructions.
                 </p>
               </li>
             </ul>

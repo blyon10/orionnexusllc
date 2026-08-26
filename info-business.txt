@@ -1,2 +1,23 @@
-Name LLC: Orion Nexus LLC
-Address: 1314 LAURENWOOD WAY, LITTLETON, CO 80129
+Legal business name: Orion Nexus LLC
+Brand / storefront name: ORION
+Business type: Limited Liability Company
+State of registration: Colorado
+Formation date: 06/19/2024
+Business address: 1314 Laurenwood Way, Littleton, CO 80129
+Business email: orionnexusllc.ops@gmail.com
+Business phone: +1 (970) 964-9052
+Business hours: Monday-Friday, 9:00 AM-5:00 PM Mountain Time
+Website: https://orionnexusllc.netlify.app
+
+Main product categories: T-shirts, sweatshirts, seasonal apparel, casual clothing
+Company description: Orion Nexus LLC operates ORION, a U.S.-based apparel storefront focused on premium everyday T-shirts, sweatshirts, and seasonal clothing. The brand emphasizes wearable design, reliable materials, clear product information, and responsive customer support.
+
+Order processing time: 1-3 business days
+Shipping countries: United States
+Estimated delivery time: 3-7 business days after processing
+Shipping carriers: USPS, UPS, or another tracked U.S. carrier depending on destination and service availability
+Return window: 30 days from delivery
+Refund processing time: 5-10 business days after an approved return is received and inspected
+Return contact email: orionnexusllc.ops@gmail.com
+
+Public website note: Do not publish EIN, bank details, owner identity documents, tax documents, API keys, or supplier invoices on the website. Provide sensitive verification documents only through secure marketplace or payment-provider portals.

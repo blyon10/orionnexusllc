@@ -10,13 +10,15 @@ export default function AboutPage() {
       <div className="mt-10 grid gap-12 lg:grid-cols-2">
         <div className="space-y-6 text-sm leading-7 text-ink-soft">
           <p>
-            {siteConfig.name} is the apparel storefront of {siteConfig.legalName}. We make a
-            small set of everyday pieces — tees, sweats, and seasonal layers — designed to be worn
-            repeatedly rather than archived after a campaign.
+            {siteConfig.name} is the apparel storefront of {siteConfig.legalName}, a
+            {" "}{siteConfig.registrationState}-registered {siteConfig.businessType}. The store focuses
+            on premium everyday T-shirts, sweatshirts, and seasonal apparel designed for comfort,
+            durability, and clean visual identity.
           </p>
           <p>
-            The legal entity is registered as {siteConfig.legalName}, {siteConfig.address}. Email,
-            phone, and business hours will be published here when the company supplies them.
+            Customer support is available at {siteConfig.email} and {siteConfig.phone} during
+            {" "}{siteConfig.hours}. Orders are processed with clear product information, tracked
+            shipping options, and published return and refund policies.
           </p>
         </div>
         <div className="relative min-h-80 overflow-hidden bg-paper-2">
@@ -32,15 +34,18 @@ export default function AboutPage() {
       <dl className="mt-16 grid gap-8 text-sm md:grid-cols-2">
         {[
           ["Legal company name", siteConfig.legalName],
+          ["Business type", siteConfig.businessType],
+          ["Registration", `${siteConfig.registrationState}, formed ${siteConfig.formationDate}`],
           ["Business address", siteConfig.address],
           ["Mission", "Make everyday clothing that lasts in the wardrobe, not only in a campaign."],
           ["Vision", "A small, coherent catalog rather than a disposable assortment."],
           ["Product philosophy", "Fit, fabric, and finish before decoration."],
           ["Quality standards", "Weight, shrinkage, and colorfastness are specified per style."],
           ["Materials", "Cotton jerseys and cotton-rich fleeces."],
-          ["Manufacturing", "[Manufacturing partners — not yet provided]"],
+          ["Fulfillment", "Orders are prepared with tracked shipping for U.S. customers."],
           ["Email", siteConfig.email],
           ["Phone", siteConfig.phone],
+          ["Support hours", siteConfig.hours],
         ].map(([term, detail]) => (
           <div key={term}>
             <dt className="text-[11px] uppercase tracking-[0.16em] text-ink-soft">{term}</dt>

@@ -38,6 +38,19 @@ export default async function HomePage() {
             <p className="mt-6 max-w-md text-sm leading-7 text-ink-soft">
               {siteConfig.description}
             </p>
+                <dl className="mt-8 grid max-w-xl grid-cols-2 gap-x-6 gap-y-4 border-y border-line py-5 text-xs sm:grid-cols-4">
+                  {[
+                    ["Legal entity", siteConfig.legalName],
+                    ["Based in", "Littleton, CO"],
+                    ["Support", siteConfig.email],
+                    ["Shipping", "United States"],
+                  ].map(([term, detail]) => (
+                    <div key={term}>
+                      <dt className="uppercase tracking-[0.16em] text-ink-soft">{term}</dt>
+                      <dd className="mt-1 leading-5">{detail}</dd>
+                    </div>
+                  ))}
+                </dl>
             <div className="mt-10 flex flex-wrap gap-4">
               <Link
                 href="/shop"
@@ -155,11 +168,11 @@ export default async function HomePage() {
 
       <Container className="grid gap-px border border-line bg-line py-0 md:grid-cols-5">
         {[
+          { title: "U.S. business", body: `${siteConfig.legalName}, registered in ${siteConfig.registrationState}.` },
           { title: "Premium materials", body: "Specified cotton and fleece weights." },
-          { title: "Carefully designed", body: "Fit, seam, and finish before decoration." },
           { title: "Secure checkout", body: "Payments processed by Stripe." },
-          { title: "Measured shipping", body: "Rates are configured before launch." },
-          { title: "Clear returns", body: "Policy text is placeholder until legal review." },
+          { title: "Tracked shipping", body: `${siteConfig.processingTime}; ${siteConfig.deliveryTime}.` },
+          { title: "Clear returns", body: `${siteConfig.returnWindow} on eligible items.` },
         ].map((item) => (
           <div key={item.title} className="bg-paper p-6">
             <p className="text-sm">{item.title}</p>
@@ -184,7 +197,7 @@ export default async function HomePage() {
           ))}
         </div>
         <p className="mt-4 text-xs text-ink-soft">
-          Studio photography created for {siteConfig.legalName}. Replace with campaign photography when available.
+          Product imagery and catalog details are maintained for {siteConfig.legalName}.
         </p>
       </Container>
     </>

@@ -9,16 +9,20 @@ const pages: Record<
     title: "Privacy Policy",
     sections: [
       {
-        heading: "Placeholder",
-        body: "This is a structural privacy policy for the storefront. It is not legal advice and must be replaced with counsel-reviewed text before launch.",
+        heading: "Information we collect",
+        body: "We collect information needed to operate the store, including account details, contact information, shipping details, order history, and messages submitted through the contact form.",
       },
       {
-        heading: "What we collect",
-        body: "Account details, order information, and messages you send through the contact form. Payment card data is handled by Stripe and is not stored on this server.",
+        heading: "Payments and service providers",
+        body: "Payment card data is processed by Stripe. We do not store full card numbers on our servers. We may use trusted service providers for checkout, email, analytics, fraud prevention, and order fulfillment.",
+      },
+      {
+        heading: "How we use information",
+        body: "We use customer information to process orders, provide support, improve the storefront, prevent fraud, and communicate about purchases or account activity.",
       },
       {
         heading: "Contact",
-        body: `Privacy requests: ${siteConfig.email}. Legal entity: ${siteConfig.legalName}.`,
+        body: `Privacy requests may be sent to ${siteConfig.email}. Legal entity: ${siteConfig.legalName}, ${siteConfig.address}.`,
       },
     ],
   },
@@ -26,12 +30,20 @@ const pages: Record<
     title: "Terms & Conditions",
     sections: [
       {
-        heading: "Placeholder",
-        body: "These terms are a template for navigation and layout only. They are not a substitute for a legally reviewed agreement.",
+        heading: "Store operator",
+        body: `${siteConfig.name} is operated by ${siteConfig.legalName}, a ${siteConfig.registrationState}-registered ${siteConfig.businessType}. By using this website, you agree to these terms and the policies linked in the footer.`,
       },
       {
         heading: "Orders",
         body: "An order is formed when payment is confirmed by Stripe and recorded by the server webhook, not when the success page loads.",
+      },
+      {
+        heading: "Product information",
+        body: "We make reasonable efforts to display product descriptions, sizes, prices, availability, and images accurately. Availability may change before checkout is complete.",
+      },
+      {
+        heading: "Customer support",
+        body: `Questions about orders, shipping, returns, or account access may be sent to ${siteConfig.email} during ${siteConfig.hours}.`,
       },
     ],
   },
@@ -39,8 +51,16 @@ const pages: Record<
     title: "Refund Policy",
     sections: [
       {
-        heading: "Placeholder",
-        body: "Refund windows, restocking rules, and exceptions must be supplied by the company and reviewed by counsel. This page exists so the policy URL can be published later.",
+        heading: "Refund timing",
+        body: `Approved refunds are issued to the original payment method. Refunds are typically processed within ${siteConfig.refundTime}. Your bank or card issuer may require additional time to post the credit.`,
+      },
+      {
+        heading: "Eligible refunds",
+        body: "Refund eligibility depends on the item condition, order status, and return approval. Shipping charges may be non-refundable unless the return is caused by an order error or damaged item.",
+      },
+      {
+        heading: "Damaged or incorrect items",
+        body: `If an item arrives damaged or incorrect, contact ${siteConfig.email} with your order number and photos so our support team can review the issue.`,
       },
     ],
   },
@@ -48,8 +68,16 @@ const pages: Record<
     title: "Return Policy",
     sections: [
       {
-        heading: "Placeholder",
-        body: "Return eligibility, condition requirements, and how to start a return should replace this text before the store accepts live orders.",
+        heading: "Return window",
+        body: `Eligible items may be returned within ${siteConfig.returnWindow}. Items must be unused, unwashed, undamaged, and returned with original packaging when possible.`,
+      },
+      {
+        heading: "How to start a return",
+        body: `Email ${siteConfig.email} with your order number, the item you want to return, and the reason for return. We will review the request and provide return instructions.`,
+      },
+      {
+        heading: "Non-returnable items",
+        body: "Final sale items, gift cards, and items damaged through wear, washing, or misuse may not be eligible for return.",
       },
     ],
   },
@@ -57,8 +85,16 @@ const pages: Record<
     title: "Shipping Policy",
     sections: [
       {
-        heading: "Placeholder",
-        body: "Carrier, origin warehouse, and country-specific rates are configuration values. Do not treat the current flat rate as a commercial commitment until operations confirms it.",
+        heading: "Processing time",
+        body: `Orders are typically processed within ${siteConfig.processingTime}. Orders placed on weekends or holidays begin processing on the next business day.`,
+      },
+      {
+        heading: "Delivery estimates",
+        body: `Estimated delivery is ${siteConfig.deliveryTime} for U.S. addresses. Delivery timelines may vary because of carrier volume, weather, address issues, or other service disruptions.`,
+      },
+      {
+        heading: "Tracking",
+        body: "When tracking is available, customers receive shipping updates by email. Contact support with your order number if you need help locating a shipment.",
       },
     ],
   },
@@ -89,8 +125,8 @@ export default async function LegalPage({
   }
   return (
     <Container className="py-10">
-      <p className="text-[11px] uppercase tracking-[0.18em] text-sale">
-        Not legal advice — replace before launch
+      <p className="text-[11px] uppercase tracking-[0.18em] text-ink-soft">
+        {siteConfig.legalName} policy
       </p>
       <h1 className="mt-4 font-display text-5xl">{page.title}</h1>
       <div className="mt-10 max-w-2xl space-y-8 text-sm leading-7">

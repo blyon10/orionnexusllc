@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { PriceDisplay } from "@/components/ui/price";
 import { Badge } from "@/components/ui/badge";
 import { sizeGuide } from "@/config/commerce";
+import { siteConfig } from "@/config/site";
 import { unique } from "@/lib/utils";
 import { stockLabel, stockStatus } from "@/lib/commerce/inventory";
 import { LOW_STOCK_THRESHOLD } from "@/config/commerce";
@@ -258,8 +259,9 @@ export function ProductDetail({
           <div>
             <dt className="text-[11px] uppercase tracking-[0.16em] text-ink-soft">Shipping & returns</dt>
             <dd className="mt-2">
-              {product.shippingInformation} Return and refund policy text is a placeholder until
-              legally reviewed.
+              {product.shippingInformation} Eligible items may be returned within
+              {" "}{siteConfig.returnWindow}. Refunds are typically processed within
+              {" "}{siteConfig.refundTime}.
             </dd>
           </div>
         </dl>

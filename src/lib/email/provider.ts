@@ -22,7 +22,7 @@ export function createConsoleEmailProvider(): EmailProvider {
 }
 
 function getFromAddress(): string {
-  return process.env.EMAIL_FROM ?? "orders@localhost";
+  return process.env.EMAIL_FROM ?? "ORION <orionnexusllc.ops@gmail.com>";
 }
 
 let cached: EmailProvider | null = null;
