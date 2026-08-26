@@ -10,15 +10,10 @@ export default function AboutPage() {
       <div className="mt-10 grid gap-12 lg:grid-cols-2">
         <div className="space-y-6 text-sm leading-7 text-ink-soft">
           <p>
-            {siteConfig.name} is the apparel storefront of {siteConfig.legalName}, a
-            {" "}{siteConfig.registrationState}-registered {siteConfig.businessType}. The store focuses
-            on premium everyday T-shirts, sweatshirts, and seasonal apparel designed for comfort,
-            durability, and clean visual identity.
+            {`${siteConfig.name} is the apparel storefront of ${siteConfig.legalName}, a ${siteConfig.registrationState}-registered ${siteConfig.businessType}. The store focuses on premium everyday T-shirts, sweatshirts, and seasonal apparel designed for comfort, durability, and clean visual identity.`}
           </p>
           <p>
-            Customer support is available at {siteConfig.email} and {siteConfig.phone} during
-            {" "}{siteConfig.hours}. Orders are processed with clear product information, tracked
-            shipping options, and published return and refund policies.
+            {`Customer support is available at ${siteConfig.email} and ${siteConfig.phone} during ${siteConfig.hours}. Orders are processed with clear product information, tracked shipping options, and published return and refund policies.`}
           </p>
         </div>
         <div className="relative min-h-80 overflow-hidden bg-paper-2">
