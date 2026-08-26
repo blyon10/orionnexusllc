@@ -32,35 +32,35 @@ export default async function HomePage() {
             <p className="text-[11px] uppercase tracking-[0.28em] text-ink-soft">
               American holidays
             </p>
-            <h1 className="mt-4 max-w-xl font-display text-6xl leading-[0.92] sm:text-7xl lg:text-8xl">
+            <h1 className="mt-4 max-w-xl font-display text-5xl leading-[0.92] sm:text-7xl lg:text-8xl">
               {siteConfig.tagline}
             </h1>
             <p className="mt-6 max-w-md text-sm leading-7 text-ink-soft">
               {siteConfig.description}
             </p>
-                <dl className="mt-8 grid max-w-xl grid-cols-2 gap-x-6 gap-y-4 border-y border-line py-5 text-xs sm:grid-cols-4">
+            <dl className="mt-8 grid max-w-xl grid-cols-1 gap-x-6 gap-y-4 border-y border-line py-5 text-xs sm:grid-cols-2 lg:grid-cols-4">
                   {[
                     ["Legal entity", siteConfig.legalName],
                     ["Based in", "Littleton, CO"],
                     ["Support", siteConfig.email],
                     ["Shipping", "United States"],
                   ].map(([term, detail]) => (
-                    <div key={term}>
+                <div key={term} className="min-w-0">
                       <dt className="uppercase tracking-[0.16em] text-ink-soft">{term}</dt>
-                      <dd className="mt-1 leading-5">{detail}</dd>
+                  <dd className="mt-1 break-words leading-5">{detail}</dd>
                     </div>
                   ))}
                 </dl>
-            <div className="mt-10 flex flex-wrap gap-4">
+            <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
               <Link
                 href="/shop"
-                className="bg-ink px-6 py-3.5 text-[11px] uppercase tracking-[0.18em] text-paper"
+                className="bg-ink px-6 py-3.5 text-center text-[11px] uppercase tracking-[0.18em] text-paper"
               >
                 Shop collection
               </Link>
               <Link
                 href="/t-shirts"
-                className="border border-ink px-6 py-3.5 text-[11px] uppercase tracking-[0.18em]"
+                className="border border-ink px-6 py-3.5 text-center text-[11px] uppercase tracking-[0.18em]"
               >
                 Explore T-Shirts
               </Link>

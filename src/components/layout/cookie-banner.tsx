@@ -37,17 +37,17 @@ export function CookieBanner() {
             Cookie policy
           </Link>
         </p>
-        <div className="flex gap-3">
+        <div className="flex flex-col gap-3 sm:flex-row">
           <button
             type="button"
-            className="border border-ink px-4 py-2 text-[11px] uppercase tracking-[0.16em]"
+            className="w-full border border-ink px-4 py-2 text-[11px] uppercase tracking-[0.16em] sm:w-auto"
             onClick={() => persist("essential")}
           >
             Essential only
           </button>
           <button
             type="button"
-            className="bg-ink px-4 py-2 text-[11px] uppercase tracking-[0.16em] text-paper"
+            className="w-full bg-ink px-4 py-2 text-[11px] uppercase tracking-[0.16em] text-paper sm:w-auto"
             onClick={() => persist("all")}
           >
             Accept
