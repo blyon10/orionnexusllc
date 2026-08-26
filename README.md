@@ -1,6 +1,6 @@
-# ORION — Orion Nexus LLC
+# PASTA STACK — Stars and Stripes Pasta Stack LLC
 
-Premium apparel storefront for **Orion Nexus LLC** (tees, sweatshirts, collections). Built as a production-shaped Next.js application: catalog, cart, Stripe Checkout, orders, accounts, and a role-protected admin.
+Premium apparel storefront for **Stars and Stripes Pasta Stack LLC** (tees, sweatshirts, collections). Built as a production-shaped Next.js application: catalog, cart, Stripe Checkout, orders, accounts, and a role-protected admin.
 
 Legal pages are templates, not legal advice. Do not treat them as counsel-reviewed.
 
@@ -8,10 +8,12 @@ Legal pages are templates, not legal advice. Do not treat them as counsel-review
 
 Values taken from `info-business.txt` and environment variables:
 
-- Storefront name: **ORION**
-- Legal name: **Orion Nexus LLC**
-- Address: **1314 Laurenwood Way, Littleton, CO 80129**
-- Email, phone, and hours: not yet provided — shown as placeholders until supplied
+- Storefront name: **PASTA STACK**
+- Legal name: **Stars and Stripes Pasta Stack LLC**
+- Address: **2863 E 11th St, Los Angeles, CA 90023**
+- Email: **seller.pastastack.usa@outlook.com**
+- Phone: **+1 (334) 369-0808**
+- Hours: **Monday-Friday, 9:00 AM-5:00 PM Mountain Time**
 
 ## Features
 
@@ -134,7 +136,7 @@ npm run test:e2e
 2. Run `npx prisma migrate deploy`.
 3. Set `AUTH_SECRET`, company env vars, and Stripe **live** keys only after review.
 4. Configure the Stripe webhook endpoint on the production domain.
-5. Replace remaining placeholder legal, shipping, tax, email, and phone values.
+5. Confirm shipping, return, refund, tax, email, and phone values before accepting live orders.
 6. Host on a Node-capable platform (Vercel, Fly, container). Enable HTTPS.
 
 Product photography currently lives in `/public/products` and `/public/brand`. Point `ProductImage.url` at object storage when campaign photography is available.
@@ -149,4 +151,4 @@ Product photography currently lives in `/public/products` and `/public/brand`. P
 
 ## Remaining company input
 
-Do not launch until the company provides: contact email/phone/hours, shipping countries/rates, tax setup, return/refund policy (counsel-reviewed), domain, and a live Stripe account. Stripe Tax is intentionally off until a registration exists.
+Before accepting live orders, confirm tax setup, Stripe webhook configuration, and any counsel-reviewed policy language required for the business. Stripe Tax is intentionally off until a registration exists.

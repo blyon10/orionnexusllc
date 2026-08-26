@@ -14,9 +14,9 @@ export function stripeCheckoutExpiresAtUnix(nowMs = Date.now()) {
   );
 }
 export const MAX_CART_QUANTITY = 10;
-export const CART_COOKIE = "orion_cart";
-export const WISHLIST_STORAGE_KEY = "orion_wishlist";
-export const STRIPE_INTEGRATION_PREFIX = "orion_web_";
+export const CART_COOKIE = "pasta_stack_cart";
+export const WISHLIST_STORAGE_KEY = "pasta_stack_wishlist";
+export const STRIPE_INTEGRATION_PREFIX = "pasta_stack_web_";
 
 /**
  * Shipping and tax are configuration placeholders.

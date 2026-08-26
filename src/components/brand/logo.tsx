@@ -2,12 +2,12 @@ export function Logo({ className }: { className?: string }) {
   return (
     <span className={className}>
       <svg
-        viewBox="0 0 176 28"
+        viewBox="0 0 256 28"
         className="h-7 w-auto sm:h-8"
         role="img"
-        aria-label="ORION"
+        aria-label="PASTA STACK"
       >
-        <title>ORION</title>
+        <title>PASTA STACK</title>
         <circle cx="4.5" cy="16" r="1.55" fill="currentColor" />
         <circle cx="13" cy="9.5" r="1.7" fill="currentColor" />
         <circle cx="21.5" cy="16" r="1.55" fill="currentColor" />
@@ -23,9 +23,9 @@ export function Logo({ className }: { className?: string }) {
           fill="currentColor"
           fontFamily="Georgia, 'Times New Roman', serif"
           fontSize="15"
-          letterSpacing="5.5"
+          letterSpacing="4.2"
         >
-          ORION
+          PASTA STACK
         </text>
       </svg>
     </span>

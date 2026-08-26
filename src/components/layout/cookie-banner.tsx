@@ -3,7 +3,7 @@
 import { useCallback, useSyncExternalStore } from "react";
 import Link from "next/link";
 
-const KEY = "orion_cookie_consent";
+const KEY = "pasta_stack_cookie_consent";
 
 function subscribe(onStoreChange: () => void) {
   window.addEventListener("storage", onStoreChange);

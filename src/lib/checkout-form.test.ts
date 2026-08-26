@@ -12,11 +12,11 @@ function form(fields: Record<string, string>) {
 const validShipping = {
   email: " customer@example.com ",
   name: "Jane Doe",
-  line1: "1314 Laurenwood Way",
+  line1: "2863 E 11th St",
   line2: "",
-  city: "Littleton",
-  region: "CO",
-  postal: "80129",
+  city: "Los Angeles",
+  region: "CA",
+  postal: "90023",
   country: "US",
   couponCode: "",
 };

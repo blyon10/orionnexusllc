@@ -19,7 +19,7 @@ export default function AboutPage() {
         <div className="relative min-h-80 overflow-hidden bg-paper-2">
           <Image
             src="/brand/about-studio.png"
-            alt="ORION studio workroom"
+            alt="PASTA STACK studio workroom"
             fill
             className="object-cover"
             sizes="(min-width: 1024px) 40vw, 100vw"

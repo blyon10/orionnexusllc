@@ -41,7 +41,7 @@ export default async function HomePage() {
             <dl className="mt-8 grid max-w-xl grid-cols-1 gap-x-6 gap-y-4 border-y border-line py-5 text-xs sm:grid-cols-2 lg:grid-cols-4">
                   {[
                     ["Legal entity", siteConfig.legalName],
-                    ["Based in", "Littleton, CO"],
+                    ["Based in", "Los Angeles, CA"],
                     ["Support", siteConfig.email],
                     ["Shipping", "United States"],
                   ].map(([term, detail]) => (
@@ -69,7 +69,7 @@ export default async function HomePage() {
           <div className="relative mt-16 hidden aspect-[4/5] overflow-hidden bg-paper-2 lg:block">
             <Image
               src="/products/independent-tee.png"
-              alt="ORION Independent Tee, July 4 constellation print"
+              alt="PASTA STACK Independent Tee, July 4 constellation print"
               fill
               priority
               className="object-cover"
@@ -127,7 +127,7 @@ export default async function HomePage() {
               considered fits, and a visual language that does not expire with a season.
             </p>
             <p>
-              {`Cotton is sourced for hand feel and durability. Fleece is specified by weight, not trend. ${siteConfig.name} is the storefront of ${siteConfig.legalName}, based in Littleton, Colorado.`}
+              {`Cotton is sourced for hand feel and durability. Fleece is specified by weight, not trend. ${siteConfig.name} is the storefront of ${siteConfig.legalName}, based in Los Angeles, California.`}
             </p>
             <Link href="/about" className="inline-block uppercase tracking-[0.16em] text-[11px]">
               Read the story
@@ -139,7 +139,7 @@ export default async function HomePage() {
       <section className="relative min-h-[50vh] overflow-hidden">
         <Image
           src="/products/harvest-moon-hoodie.png"
-          alt="ORION Harvest Moon Hoodie, Halloween night print"
+          alt="PASTA STACK Harvest Moon Hoodie, Halloween night print"
           fill
           className="object-cover"
           sizes="100vw"

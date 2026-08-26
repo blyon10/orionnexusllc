@@ -11,7 +11,7 @@ type Result = {
   image: string | null;
 };
 
-const KEY = "orion_recent_searches";
+const KEY = "pasta_stack_recent_searches";
 
 function subscribe(onStoreChange: () => void) {
   window.addEventListener("storage", onStoreChange);

@@ -76,7 +76,7 @@ const tees: SeedProduct[] = [
     kind: "tee",
     shortDescription: "Valentine's Day: a constellation heart.",
     description:
-      "A fine gold-line heart drawn as stars, with ORION set underneath in spaced capitals. Adult Valentine's — no cartoon, no campaign pink.",
+      "A fine gold-line heart drawn as stars, with PASTA STACK set underneath in spaced capitals. Adult Valentine's — no cartoon, no campaign pink.",
     priceCents: 7400,
     featured: true,
     collections: ["essentials", "limited"],
@@ -176,7 +176,7 @@ const tees: SeedProduct[] = [
     kind: "tee",
     shortDescription: "Independence Day: JULY 4 as a constellation.",
     description:
-      "The Fourth drawn as connected stars on navy cotton. ORION's Independence Day mark — lookbook, not costume.",
+      "The Fourth drawn as connected stars on navy cotton. PASTA STACK's Independence Day mark — lookbook, not costume.",
     priceCents: 7600,
     featured: true,
     bestseller: true,
